@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\CartController;
-use App\Http\Controllers\LocationController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StorefrontController;
 use App\Http\Middleware\EnsureUserHasLocation;
 use Illuminate\Support\Facades\Route;
@@ -21,8 +21,8 @@ Route::post('/logout', [GoogleAuthController::class, 'logout'])->name('logout');
 
 // Area Pengguna (Wajib Login)
 Route::middleware('auth')->group(function () {
-    Route::get('/lokasi', [LocationController::class, 'edit'])->name('location.edit');
-    Route::post('/lokasi', [LocationController::class, 'update'])->name('location.update');
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profil', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::get('/keranjang', [CartController::class, 'index'])->name('cart.index');
     Route::delete('/keranjang/{cartItem}', [CartController::class, 'destroy'])->name('cart.destroy');

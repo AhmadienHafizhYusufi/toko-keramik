@@ -18,8 +18,8 @@ class EnsureUserHasLocation
                 session(['url.intended' => $request->fullUrl()]);
             }
 
-            return redirect()->route('location.edit')
-                ->with('error', 'Silakan isi lokasi tempat tinggal / pengiriman Anda di peta terlebih dahulu sebelum membeli barang.');
+            return redirect()->route('profile.edit')
+                ->with('error', 'Silakan lengkapi profil dan lokasi tempat tinggal / pengiriman Anda di peta terlebih dahulu sebelum membeli barang.');
         }
 
         return $next($request);

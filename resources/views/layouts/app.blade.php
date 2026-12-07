@@ -28,12 +28,6 @@
                     @php
                         $cartCount = auth()->user()->cartItems()->sum('quantity');
                     @endphp
-                    <a href="{{ route('location.edit') }}" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 font-medium flex items-center gap-1">
-                        Lokasi
-                        @if(!auth()->user()->hasLocation())
-                            <span class="w-2 h-2 rounded-full bg-red-500" title="Lokasi belum diisi"></span>
-                        @endif
-                    </a>
                     <a href="{{ route('cart.index') }}" class="relative px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-medium">
                         Keranjang
                         @if($cartCount > 0)
@@ -42,7 +36,13 @@
                     </a>
                     <a href="{{ route('orders.index') }}" class="px-3 py-1.5 rounded-lg hover:bg-slate-100 font-medium">Pesanan Saya</a>
                     <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
-                        <span class="hidden md:inline text-slate-600">{{ auth()->user()->name }}</span>
+                        <a href="{{ route('profile.edit') }}" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 font-medium text-slate-700 flex items-center gap-1.5">
+                            <span>Profil</span>
+                            <span class="hidden md:inline text-slate-500 font-normal">({{ auth()->user()->name }})</span>
+                            @if(!auth()->user()->hasLocation())
+                                <span class="w-2 h-2 rounded-full bg-red-500" title="Lokasi belum diisi"></span>
+                            @endif
+                        </a>
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
                             <button type="submit" class="text-xs text-red-600 hover:underline">Keluar</button>
