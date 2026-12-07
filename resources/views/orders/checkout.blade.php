@@ -19,7 +19,7 @@
         <div class="bg-white rounded-xl border border-slate-200 p-5">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="font-bold text-slate-900">1. Alamat & Titik Pengiriman</h2>
-                <a href="{{ route('location.edit') }}" class="text-xs text-amber-700 font-semibold hover:underline">
+                <a href="{{ route('profile.edit') }}" class="text-xs text-amber-700 font-semibold hover:underline">
                     Ubah Titik di Peta
                 </a>
             </div>

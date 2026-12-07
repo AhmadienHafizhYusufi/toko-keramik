@@ -23,24 +23,26 @@ class StorefrontFlowTest extends TestCase
 
         $user = User::where('email', 'pembeli@tokokeramik.test')->firstOrFail();
 
-        // User belum punya lokasi -> diarahkan ke /lokasi saat mencoba beli
+        // User belum punya lokasi -> diarahkan ke /profil saat mencoba beli
         $this->actingAs($user)
             ->post('/keranjang', [
                 'product_id' => $product->id,
                 'quantity' => 5,
                 'action' => 'cart',
             ])
-            ->assertRedirect('/lokasi');
+            ->assertRedirect('/profil');
 
-        // User mengisi lokasi (alamat + koordinat peta)
+        // User mengisi profil & lokasi (nama, no hp, email, alamat + koordinat peta)
         $this->actingAs($user)
-            ->post('/lokasi', [
+            ->post('/profil', [
+                'name' => $user->name,
+                'email' => $user->email,
                 'phone' => '081298765432',
                 'address' => 'Jl. Merdeka No. 45, Jakarta Selatan',
                 'latitude' => -6.2088,
                 'longitude' => 106.8456,
             ])
-            ->assertRedirect('/');
+            ->assertRedirect('/profil');
 
         $this->assertTrue($user->fresh()->hasLocation());
         $this->assertEquals('https://www.google.com/maps?q=-6.2088,106.8456', $user->fresh()->gmaps_url);
